@@ -9,7 +9,7 @@ from movens_live.config.io import load_config
 from movens_live.data.duplex import SIZES, Release
 from movens_live.data.prepare import prepare_session, save_split
 
-REVISION = "main"
+REVISION = "cd8ef5ffffa8a36e2bdc96eeac0c9fdb7cc6f769"
 
 
 def sessions(release, root, split, limit, transform, processor):

@@ -26,7 +26,13 @@ python scripts/prepare_data.py --limit 1 --output data/sample
 python scripts/check_release.py --data data/sample --limit 0
 ```
 
-当前版本提供全部标注和两条会话的示例素材。全量预处理还需要其余音视频和动作分片。
+使用 `--limit 1` 时只下载示例素材和对应标注。增加样本数或使用 `--all` 会解压全部素材，约需 130 GB。下载缓存另占约 132 GB，全量张量还需数 TB。`--work` 指定素材目录，`--output` 指定张量目录。重跑时会复用已经生成的会话。更换处理器或归一化配置后，请另选输出目录。
+
+```bash
+python scripts/prepare_data.py --all --output data/prepared
+```
+
+本地已有完整数据时，添加 `--archive-root /path/to/Movens-Duplex` 即可离线处理。索引、标注和素材需来自同一版本。
 
 训练和验证读取以下目录。
 

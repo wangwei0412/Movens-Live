@@ -26,7 +26,13 @@ python scripts/prepare_data.py --limit 1 --output data/sample
 python scripts/check_release.py --data data/sample --limit 0
 ```
 
-This snapshot includes the annotations and the two-session example. Full preparation requires the remaining media and motion archives.
+Only `--limit 1` uses the starter archive alone. Larger runs unpack the full dataset. Allow about 130 GB for extracted assets and 132 GB for the download cache. The full set of tensors takes several terabytes. Use `--work` for extracted assets and `--output` for tensors. Existing sessions are reused. Use a fresh output directory after changing the processor or normalization.
+
+```bash
+python scripts/prepare_data.py --all --output data/prepared
+```
+
+For offline preparation, add `--archive-root /path/to/Movens-Duplex` to read a complete local snapshot. Keep all files at the same revision.
 
 Training and validation read the following directory.
 
